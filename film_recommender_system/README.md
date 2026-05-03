@@ -15,7 +15,7 @@ A premium, local cinema diary and metadata tracker built for film enthusiasts. T
 ## 🚀 Tech Stack
 
 ### Backend
-- **Framework**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.12+)
+- **Framework**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.14+)
 - **ORM**: [SQLAlchemy](https://www.sqlalchemy.org/) with `asyncpg` (Asynchronous PostgreSQL)
 - **Dependency Management**: [uv](https://github.com/astral-sh/uv)
 - **Quality Tools**: [Ruff](https://github.com/astral-sh/ruff) (Linting) and [Ty](https://github.com/astral-sh/ty) (Type Checking)
