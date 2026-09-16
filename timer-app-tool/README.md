@@ -1,3 +1,5 @@
+[← Back to Project Showcase](../README.md)
+
 # 🕰️ GlowTimer
 
 A high-end, responsive precision timer application designed with a modern "Dark Glassmorphism" aesthetic. GlowTimer combines flexible time input with advanced features like looping alarms and persistent state management.
@@ -70,6 +72,10 @@ A high-end, responsive precision timer application designed with a modern "Dark 
 - `style.css`: Premium design system and custom animations.
 - `dist/`: Bundled production output.
 - `Dockerfile`: Multi-stage build for the Bun environment.
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
