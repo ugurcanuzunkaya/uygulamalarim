@@ -1,3 +1,5 @@
+[← Back to Project Showcase](../README.md)
+
 # 👁️ OCR Pro
 
 A robust, multi-engine Text Extraction (OCR) application designed to provide seamless, high-accuracy, and privacy-friendly text extraction from images.
@@ -82,6 +84,10 @@ python -m app.main
 - [ ] **Language Expansion**: Adding support for multiple languages (Turkish, Spanish, etc.).
 - [ ] **Batch Processing**: Support for multiple file uploads and asynchronous processing.
 - [ ] **Confidence Heatmaps**: Visualizing low-confidence regions in the extracted text.
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
