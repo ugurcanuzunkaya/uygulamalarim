@@ -1,8 +1,6 @@
 # 🎬 Film Tracker & Recommendation System
 
-A premium, local cinema diary and metadata tracker built for film enthusiasts. This system allows you to log watched movies/TV shows, rate them, and export your personal viewing history as a structured dataset for machine learning and unsupervised recommendation models.
-
-![Project Preview](https://via.placeholder.com/1200x600?text=Film+Tracker+Glassmorphism+UI)
+A premium, local cinema diary and metadata tracker built for film enthusiasts. This system allows users to log watched movies or TV shows, rate them, and export personal viewing history as a structured dataset for machine learning and unsupervised recommendation models.
 
 ## ✨ Features
 
@@ -81,6 +79,7 @@ The system utilizes two primary tables to optimize for future ML clustering:
 ## 🤖 ML Export Format
 
 The `GET /api/export` endpoint provides a flat structure suitable for data science workflows:
+
 ```json
 [
   {
@@ -98,4 +97,5 @@ The `GET /api/export` endpoint provides a flat structure suitable for data scien
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
-*Created for portfolio showcase. Built with ❤️ by Antigravity.*
+
+*Created for portfolio showcase. Built with ❤️ by Uğurcan Uzunkaya.*
