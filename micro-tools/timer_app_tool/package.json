@@ -1,0 +1,13 @@
+{
+  "name": "glow-timer",
+  "version": "1.0.0",
+  "description": "Premium Precision Timer with Bun and TypeScript",
+  "main": "src/main.ts",
+  "scripts": {
+    "dev": "bun dev.ts",
+    "build": "bun build ./src/main.ts --outdir ./dist"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

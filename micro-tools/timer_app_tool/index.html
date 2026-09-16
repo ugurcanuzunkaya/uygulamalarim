@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowTimer - Premium Precision Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Glow<span>Timer</span></h1>
+            <button id="settings-btn" class="icon-btn" title="Settings">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor"
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5A3.5 3.5 0 0 1 15.5 12A3.5 3.5 0 0 1 12 15.5M19.43 12.97c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-.97l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.09-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 3h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.6.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.12.22-.07.49.12.64l2.11 1.63c-.04.32-.07.65-.07.97c0 .33.03.66.07.97l-2.11 1.63c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.31.61.22l2.49-1c.52.39 1.09.73 1.69.98l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.6-.25 1.17-.59 1.69-.98l2.49 1c.22.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.63Z" />
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <div class="timer-display-container">
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                    <circle class="progress-ring__background" cx="100" cy="100" r="90" fill="transparent"
+                        stroke-width="8" />
+                    <circle id="progress-bar" class="progress-ring__circle" cx="100" cy="100" r="90" fill="transparent"
+                        stroke-width="8" stroke-dasharray="565.48" stroke-dashoffset="565.48" />
+                </svg>
+                <div class="time-inputs" id="input-container">
+                    <input type="number" id="input-hh" min="0" max="99" placeholder="00" value="00">
+                    <span class="separator">:</span>
+                    <input type="number" id="input-mm" min="0" max="59" placeholder="00" value="00">
+                    <span class="separator">:</span>
+                    <input type="number" id="input-ss" min="0" max="59" placeholder="00" value="00">
+                </div>
+                <div class="time-remaining hidden" id="time-remaining-display">
+                    00:00:00
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="primary-btn">Start</button>
+                <button id="pause-btn" class="secondary-btn hidden">Pause</button>
+                <button id="resume-btn" class="primary-btn hidden">Resume</button>
+                <button id="reset-btn" class="secondary-btn">Reset</button>
+            </div>
+
+            <section class="presets-section">
+                <div class="presets-header">
+                    <h2>Presets</h2>
+                    <div class="search-filter-bar">
+                        <div class="search-wrapper">
+                            <input type="text" id="preset-search" placeholder="Search presets...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="s">S</button>
+                            <button class="filter-btn" data-filter="m">M</button>
+                            <button class="filter-btn" data-filter="h">H</button>
+                            <button class="filter-btn" data-filter="custom">★</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="presets-grid" class="presets-grid">
+                    <!-- Presets will be injected here -->
+                </div>
+                <button id="add-preset-btn" class="add-btn">+ Add Custom Preset</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Time's Up Modal -->
+        <div id="finish-modal" class="modal hidden">
+            <h3>Time's Up!</h3>
+            <p>Your timer has finished.</p>
+            <button id="close-finish-modal" class="primary-btn">Dismiss</button>
+        </div>
+
+        <!-- Persistence Modal -->
+        <div id="continue-modal" class="modal hidden">
+            <h3>Timer Found</h3>
+            <p>A timer was running when you left. Would you like to continue?</p>
+            <div class="modal-actions">
+                <button id="continue-yes" class="primary-btn">Yes, Continue</button>
+                <button id="continue-no" class="secondary-btn">No, Reset</button>
+            </div>
+        </div>
+
+        <!-- Add Preset Modal -->
+        <div id="add-preset-modal" class="modal hidden">
+            <h3>Add Preset</h3>
+            <div class="preset-form">
+                <input type="text" id="new-preset-name" placeholder="Preset Name (e.g. Pomodoro)">
+                <div class="hms-inputs">
+                    <input type="number" id="new-hh" placeholder="HH" min="0" max="99">
+                    <input type="number" id="new-mm" placeholder="MM" min="0" max="59">
+                    <input type="number" id="new-ss" placeholder="SS" min="0" max="59">
+                </div>
+                <button id="save-preset-btn" class="primary-btn">Save Preset</button>
+                <button id="cancel-preset-btn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <h3>Settings</h3>
+            <div class="settings-group">
+                <label>Alarm Sound</label>
+                <select id="sound-select">
+                    <option value="default">Default Chime</option>
+                    <!-- Custom sounds injected here -->
+                </select>
+                <div class="upload-wrapper">
+                    <label for="audio-upload" class="upload-btn">Upload Custom Sound</label>
+                    <input type="file" id="audio-upload" accept="audio/*" hidden>
+                </div>
+            </div>
+            <button id="close-settings" class="primary-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="dist/main.js"></script>
+</body>
+
+</html>
