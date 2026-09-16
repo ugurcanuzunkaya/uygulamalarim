@@ -1,6 +1,8 @@
+[← Back to Project Showcase](../README.md)
+
 # 🎬 Film Tracker & Recommendation System
 
-A premium, local cinema diary and metadata tracker built for film enthusiasts. This system allows users to log watched movies or TV shows, rate them, and export personal viewing history as a structured dataset for machine learning and unsupervised recommendation models.
+A premium, local cinema diary and metadata tracker built for film enthusiasts. This system allows you to log watched movies/TV shows, rate them, and export your personal viewing history as a structured dataset for machine learning and unsupervised recommendation models.
 
 ## ✨ Features
 
@@ -98,4 +100,4 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-*Created for portfolio showcase. Built with ❤️ by Uğurcan Uzunkaya.*
+*Created and maintained by [Uğurcan Uzunkaya](https://github.com/ugurcanuzunkaya).*
