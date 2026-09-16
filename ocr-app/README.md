@@ -1,109 +1,88 @@
-# TextExtractor Pro 📄
+# 👁️ OCR Pro
 
-A robust Text Extraction (OCR) application powered by a React/TypeScript frontend and a FastAPI/EasyOCR/Ollama backend.
+A robust, multi-engine Text Extraction (OCR) application designed to provide seamless, high-accuracy, and privacy-friendly text extraction from images.
 
-## 🎯 Goal
+## 🎯 Core Objective
 
-The goal of this project is to provide a seamless, highly accurate, and privacy-friendly way to extract text from images. Users can choose between client-side processing (Tesseract.js) for privacy and offline usage, or server-side processing (EasyOCR, Ollama(Qwen3-VL) with Python) for higher accuracy and advanced preprocessing.
+The goal of this project is to offer users complete control over the extraction process by providing three distinct processing modes:
+1. **Privacy-First (Client-Side)**: Uses Tesseract.js to run entirely in the browser.
+2. **High-Accuracy (Server-Side)**: Leverages EasyOCR and OpenCV for complex text processing.
+3. **AI-Powered (Vision-Based)**: Utilizes local LLMs (via Ollama) to analyze, describe, and extract data using natural language prompts.
 
 ## 🚀 Features
 
-- **Multi-Engine Processing**:
-  - **Browser (JS)**: Uses Tesseract.js running entirely in your browser. Fast and private.
-  - **Server (OCR)**: Uses EasyOCR with OpenCV preprocessing for superior accuracy on complex text.
-  - **Vision (Ollama)**: Uses local LLMs (like `qwen3-vl`) to analyze, describe, and extract data from images using natural language prompts.
-- **Modern UI**: Built with React, TypeScript, and Tailwind CSS.
-- **Image Preprocessing**: Auto-enhancement (grayscale, thresholding) to improve OCR confidence.
-- **Local LLM Integration**: Powered by Ollama for privacy-focused AI vision capabilities.
-- **Dockerized**: Easy deployment with Docker Compose.
+- **Multi-Engine Processing**: Seamlessly toggle between Browser (JS), Server (OCR), and Vision (Ollama) modes.
+- **Modern UI**: A sleek, responsive interface built with React, TypeScript, and Tailwind CSS.
+- **Intelligent Preprocessing**: Automatic image enhancement (grayscale, thresholding) to maximize OCR confidence.
+- **Local LLM Integration**: Deep integration with Ollama for privacy-focused AI vision capabilities.
+- **Dockerized Workflow**: Fully containerized environment for rapid, consistent deployment.
 
 ## 📦 Installation & Setup
 
 ### Prerequisites
-
-- [Docker](https://www.docker.com/products/docker-desktop) and Docker Compose
-- [Ollama](https://ollama.com) (for Vision features)
-- *Optional*: Node.js (for local frontend dev) and Python 3.12+ (for local backend dev)
+- [Docker](https://www.docker.com/products/docker-desktop) & [Docker Compose](https://docs.docker.com/compose/)
+- [Ollama](https://ollama.com) (Required for Vision features)
 
 ### Quick Start (Recommended)
 
 1. **Clone the repository**:
-
    ```bash
    git clone <repository-url>
    cd ocr-app
    ```
 
-2. **Start with Docker Compose**:
-
+2. **Launch with Docker Compose**:
    ```bash
    docker-compose up --build
    ```
 
 3. **Pull Vision Model (Host machine)**:
-
    ```bash
    ollama pull qwen3-vl
    ```
 
 4. **Access the App**:
-   - Frontend: [http://localhost:3000](http://localhost:3000)
-   - Backend API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - **Frontend**: [http://localhost:3000](http://localhost:3000)
+   - **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-___
+---
 
-### Manual Setup (Local Dev)
+### Manual Setup (Local Development)
 
 #### Frontend
-
 ```bash
 cd frontend
-
 # Using Bun (Recommended)
 bun install
 bun run dev
-
-# Using NPM
-npm install
-npm run dev
 ```
 
 #### Backend
-
 ```bash
 cd backend
-
 # Using uv (Recommended)
 pip install uv
 uv pip install -r pyproject.toml
-# OR create a venv:
-# uv venv
-# uv pip install -r pyproject.toml
-
-# Using standard pip
-python -m venv .venv
-source .venv/bin/activate
-pip install -r pyproject.toml
-
-# Start Server
 python -m app.main
 ```
 
 ## 📖 How to Use
 
-1. Open the app at [http://localhost:3000](http://localhost:3000).
-2. **Select Engine**: Toggle between "Browser (JS)", "Server (OCR)", or "Vision (Ollama)" in settings.
-3. **Upload Image**: Drag & drop or click to upload an image/screenshot.
-4. **Configure (Optional)**:
-   - For **Browser/Server**, enable preprocessing for better accuracy.
-   - For **Vision**, enter a custom prompt (e.g., "Summarize this recipe").
-5. **Run**: Click the action button to process the image.
-6. **Result**: View the extracted text or AI response in the output area.
+1. **Open the App**: Navigate to `http://localhost:3000`.
+2. **Select Engine**: Choose your preferred processing mode (Browser, Server, or Vision) in the settings.
+3. **Upload Image**: Drag & drop or click to upload an image or screenshot.
+4. **Configure (Optional)**: Enable image preprocessing for better accuracy or enter a custom prompt for Vision mode.
+5. **Extract**: Click the action button to process the image.
+6. **View Result**: Review the extracted text or AI response in the output area.
 
 ## 🔮 Future Goals
 
-- **Deployment**: Deploying to cloud execution environments (AWS/GCP).
-- **Better Models**: integrating PaddleOCR or TrOCR for even better accuracy.
-- **Multi-Language Support**: Adding support for additional languages (Turkish, Spanish, French, etc.) beyond English.
-- **Batch Processing**: Allowing multiple files to be processed at once.
-- **Confidence Visualization**: Heatmaps showing low-confidence regions in the extracted text.
+- [ ] **Cloud Deployment**: Scaling to AWS/GCP execution environments.
+- [ ] **Advanced Models**: Integrating PaddleOCR or TrOCR for specialized text types.
+- [ ] **Language Expansion**: Adding support for multiple languages (Turkish, Spanish, etc.).
+- [ ] **Batch Processing**: Support for multiple file uploads and asynchronous processing.
+- [ ] **Confidence Heatmaps**: Visualizing low-confidence regions in the extracted text.
+
+---
+
+*Created and maintained by [Uğurcan Uzunkaya](https://github.com/ugurcanuzunkaya).*
